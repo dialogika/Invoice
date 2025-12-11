@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Invoice Payment | Kursus Public Speaking Dialogika</title>
+  <meta name="description"
+    content="Selesaikan pembayaran kelas Public Speaking Dialogika. Upload bukti transfer dan konfirmasi otomatis ke admin." />
+  <meta name="keywords" content="payment, invoice, dialogika, transfer, public speaking" />
+  <meta name="author" content="Dialogika" />
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.webp" rel="icon">
+  <link href="assets/img/apple-touch-icon.webp" rel="apple-touch-icon">
+
+  <!-- OG Meta Tags -->
+  <meta property="og:site_name" content="Kelas Public Speaking" />
+  <meta property="og:site" content="www.dialogika.co" />
+  <meta property="og:title" content="Invoice Payment | Kursus Public Speaking Dialogika" />
+  <meta property="og:description" content="Selesaikan pembayaran Anda segera." />
+  <meta property="og:image" content="assets/img/hero-bg.webp" />
+  <meta property="og:url" content="www.dialogika.co/invoice" />
+  <meta property="og:type" content="page" />
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" />
+  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap/css/bootstrap.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
+  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+  <link href="assets/vendor/swiper/swiper-bundle.css" rel="stylesheet" />
+  <link href="assets/vendor/international-phone-number/intlTelInput.css" rel="stylesheet" />
+
+  <!-- Part CSS Files -->
+  <link href="assets/part/theme-counter/theme-counter.css" rel="stylesheet" />
+  <link href="assets/part/testimoni-insurin/testi.css" rel="stylesheet" />
+  <link href="assets/part/about-append/about.css" rel="stylesheet" />
+  <link href="assets/part/cta-append/cta.css" rel="stylesheet" />
+  <link href="assets/part/contact-append/contact.css" rel="stylesheet" />
+  <link href="assets/part/portfolio-insurin/portfolio.css" rel="stylesheet" />
+  <link href="assets/part/category/category.css" rel="stylesheet" />
+  <link href="assets/part/popup-box/popup.css" rel="stylesheet" />
+  <link href="assets/part/modals/modal.css" rel="stylesheet" />
+  <link href="assets/part/smooth-slider/smooth-slider.css" rel="stylesheet" />
+  <link href="assets/part/read-more/read-more_less.css" rel="stylesheet" />
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet" />
+
+  <!--  ========================================================  -->
+  <!-- Spreadsheet API Scripts (Existing) -->
+  <script src="https://code.jquery.com/jquery-3.4.1.js" integrity="sha256-WpOohJOqMqqyKL9FccASB9O0KwACQJpFTUBLTYOVvVU=" crossorigin="anonymous"></script>
+  <!-- ... (Existing scripts retained) ... -->
+
+  <!-- Meta Pixel & Analytics (Existing codes retained) -->
+  <!-- ... (Existing scripts retained) ... -->
+
+  <!-- INVOICE SPECIFIC STYLES -->
+  <style>
+      :root {
+          --dlg-primary: #2D70F3; /* Dialogika Blue */
+          --dlg-hover: #1e4bb5;
+      }
+
+      /* Custom Card Styles */
+      .card-custom {
+          border: none;
+          border-radius: 15px;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+          background: #fff;
+          margin-bottom: 20px;
+      }
+
+      /* Override text colors to match Dialogika Theme */
+      .text-primary-custom { color: var(--dlg-primary) !important; }
+      .bg-primary-custom { background-color: var(--dlg-primary) !important; }
+
+      /* Upload Area Styles */
+      .upload-area {
+          border: 2px dashed #dee2e6;
+          border-radius: 12px;
+          background-color: #f8faff;
+          transition: all 0.3s ease;
+          cursor: pointer;
+          text-align: center;
+      }
+      .upload-area:hover {
+          border-color: var(--dlg-primary);
+          background-color: #ebf3ff;
+      }
+
+      /* Bank Buttons Scrollable on Mobile */
+      .bank-scroll-container {
+          display: flex;
+          overflow-x: auto;
+          gap: 10px;
+          padding-bottom: 5px;
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
+      }
+      .bank-scroll-container::-webkit-scrollbar {
+          display: none;
+      }
+      
+      /* Custom Button Styles for Banks */
+      .btn-bank {
+          border: 1px solid #dee2e6;
+          color: #6c757d;
+          font-weight: 500;
+          white-space: nowrap;
+          border-radius: 50px; /* Pill shape */
+          padding: 8px 20px;
+          background: white;
+          transition: all 0.2s;
+      }
+      .btn-bank:hover {
+          background-color: #f8f9fa;
+      }
+      .btn-bank.active {
+          background-color: var(--dlg-primary);
+          color: white;
+          border-color: var(--dlg-primary);
+          box-shadow: 0 4px 6px rgba(45, 112, 243, 0.3);
+      }
+
+      /* Timer Styles */
+      .timer-box {
+          background-color: #fff3cd;
+          color: #856404;
+          border: 1px solid #ffeeba;
+          border-radius: 12px;
+      }
+
+      /* Animation */
+      .fade-in {
+          animation: fadeIn 0.6s ease-in-out;
+      }
+      @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(15px); }
+          to { opacity: 1; transform: translateY(0); }
+      }
+      
+      /* Responsive fix for inner page */
+      .inner-page {
+          background-color: #f8f9fa; /* Light gray background */
+      }
+  </style>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KGK9D6H" height="0" width="0" style="display: none; visibility: hidden"></iframe>
+  </noscript>
+
+  <!-- ======= Top Bar, Header, Side Bar ======= -->
+  <main-header></main-header>
+
+  <!-- ======= Breadcrumbs Section ======= -->
+  <section class="breadcrumbs">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2>Invoice Payment</h2>
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li>Invoice</li>
+        </ol>
+      </div>
+    </div>
+  </section><!-- End Breadcrumbs Section -->
+
+  <main id="main">
+  
+  <section class="inner-page">
+    <div class="container">
+        
+        <!-- MULAI KODE INVOICE -->
+        <div class="row justify-content-center fade-in">
+            <div class="col-lg-6 col-md-8">
+                
+                <!-- Header Text -->
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-dark">Invoice Pembayaran</h3>
+                    <p class="text-muted small">Silakan selesaikan pembayaran Anda sebelum waktu habis.</p>
+                </div>
+
+                <!-- 🎯 3. COUNTDOWN TIMER -->
+                <div id="timer-box" class="timer-box p-3 text-center mb-4 shadow-sm">
+                    <small class="fw-bold text-uppercase">Waktu tersisa untuk membayar:</small>
+                    <div id="timer-display" class="display-6 fw-bold">00:15:00</div>
+                </div>
+
+                <!-- Alert Timeout (Hidden by default) -->
+                <div id="timeout-alert" class="alert alert-danger text-center d-none" role="alert">
+                    <strong>Waktu Habis!</strong><br>
+                    Waktu pembayaran telah habis! Harga kembali normal.
+                </div>
+
+                <!-- 🎯 2. INFORMASI INVOICE -->
+                <div class="card card-custom overflow-hidden">
+                    <div class="card-header bg-light border-0 py-3 d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">No. Invoice</span>
+                        <span class="fw-bold text-primary-custom">#INV-2024-DLG-001</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <label class="text-muted small text-uppercase fw-bold">Program Yang Diambil</label>
+                            <h4 class="fw-bold text-dark mt-1">Public Speaking Mastery</h4>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="text-muted small text-uppercase fw-bold mb-2">Benefit Program</label>
+                            <ul class="list-unstyled small text-secondary">
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>Akses seumur hidup ke materi</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>Sertifikat digital resmi</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>1-on-1 Mentoring session</li>
+                                <li><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>Grup komunitas eksklusif</li>
+                            </ul>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-end pt-3 border-top">
+                            <span class="text-muted fw-medium">Total Pembayaran</span>
+                            <span class="h4 fw-bold text-primary-custom m-0">Rp 499.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🎯 4. PILIHAN BANK & QR CODE -->
+                <div class="card card-custom">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Metode Pembayaran</h5>
+                        
+                        <!-- Bank Select Buttons -->
+                        <div class="bank-scroll-container mb-4">
+                            <button type="button" class="btn btn-bank active" onclick="switchBank('bca', this)" id="btn-bca">BCA</button>
+                            <button type="button" class="btn btn-bank" onclick="switchBank('bca_syariah', this)" id="btn-bca_syariah">BCA Syariah</button>
+                            <button type="button" class="btn btn-bank" onclick="switchBank('bri', this)" id="btn-bri">BRI</button>
+                            <button type="button" class="btn btn-bank" onclick="switchBank('bsi', this)" id="btn-bsi">BSI</button>
+                        </div>
+
+                        <!-- QR Display -->
+                        <div class="text-center p-4 bg-light rounded-3 border border-dashed">
+                            <div class="bg-white p-2 d-inline-block rounded shadow-sm mb-3">
+                                <!-- GANTI SRC GAMBAR DI BAWAH DENGAN QR ASLI -->
+                                <img id="qr-image" src="https://placehold.co/200x200/2D70F3/white?text=QR+BCA" alt="QR Code" class="img-fluid" style="width: 200px; height: 200px;">
+                            </div>
+                            <p class="text-muted small mb-0">Scan QR di atas menggunakan m-Banking atau E-Wallet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🎯 5. UPLOAD BUKTI PEMBAYARAN -->
+                <div class="card card-custom">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Upload Bukti Transfer</h5>
+                        
+                        <input type="file" id="file-upload" accept="image/*" class="d-none" onchange="previewImage(event)">
+                        
+                        <!-- Label / Drop Zone -->
+                        <label for="file-upload" id="upload-label" class="upload-area w-100 p-5 d-flex flex-column align-items-center justify-content-center">
+                            <i class="bi bi-cloud-arrow-up text-primary-custom fs-1 mb-2"></i>
+                            <span class="fw-bold text-primary-custom">Klik untuk upload</span>
+                            <span class="text-muted small mt-1">Format PNG, JPG (Max. 5MB)</span>
+                        </label>
+
+                        <!-- Preview Area -->
+                        <div id="preview-container" class="position-relative mt-3 d-none">
+                            <img id="preview-img" src="" class="img-fluid rounded border w-100" alt="Preview">
+                            <button onclick="removeImage()" class="btn btn-danger btn-sm position-absolute top-0 end-0 m-2 rounded-circle">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                            <div class="text-center mt-2 text-success small fw-bold">
+                                <i class="bi bi-check-circle-fill me-1"></i> Bukti pembayaran siap dikirim
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🎯 6. TOMBOL WHATSAPP -->
+                <div class="d-grid gap-2 mb-3">
+                    <button id="btn-confirm" onclick="sendToWhatsApp()" class="btn btn-success btn-lg py-3 rounded-3 shadow-sm fw-bold">
+                        <i class="bi bi-whatsapp me-2"></i> Konfirmasi & Kirim ke Admin
+                    </button>
+                </div>
+                <p class="text-center text-muted small mb-5">Setelah diklik, Anda akan diarahkan ke WhatsApp Admin.</p>
+
+            </div>
+        </div>
+        <!-- AKHIR KODE INVOICE -->
+
+    </div>
+  </section>
+  
+  </main><!-- End #main -->
+
+  <!-- ======= Footer & Counter Area ======= -->
+  <main-footer></main-footer>
+
+  <!-- Floating modal -->
+  <footer-modal></footer-modal>
+
+  <div class="sosmed-container mt-4">
+    <!-- Sosmed Buttons (Existing) -->
+    <button type="button" class="btn-sosmed btn-trigger-sosmed">
+      <i class="bi bi-phone-fill bx-tada" id="icon-trigger"></i>
+    </button>
+    <button type="button" class="btn-sosmed btn-wa" onclick="location.href='https://wa.link/ms2gko';">
+      <i class="bx bxl-whatsapp bx-tada"></i>
+    </button>
+    <!-- ... (Other buttons retained) ... -->
+  </div>
+
+  <!-- Part JS -->
+  <script src="assets/part/gallery-ipsum/script.js"></script>
+  <script src="assets/part/smooth-slider/smooth-slider.js"></script>
+  <script src="assets/part/modals/modal-component.js"></script>
+  <script src="./assets/js/sosmed.js"></script>
+  <script src="assets/part/read-more/read-more_less.js"></script>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/international-phone-number/intlTelInput.min.js"></script>
+  <script src="assets/vendor/international-phone-number/script.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/clickup-task.js"></script>
+  <script src="assets/js/headerfooter.js"></script>
+  <script src="assets/js/timestamp.js"></script>
+  <script src="assets/js/whatsapp.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- 🎯 INVOICE LOGIC SCRIPT -->
+  <script>
+    // --- DATA KONFIGURASI ---
+    const qrCodes = {
+        bca: "https://placehold.co/200x200/2D70F3/white?text=QR+BCA",
+        bca_syariah: "https://placehold.co/200x200/4c1d95/white?text=QR+BCA+Syariah",
+        bri: "https://placehold.co/200x200/00529c/white?text=QR+BRI",
+        bsi: "https://placehold.co/200x200/00a49f/white?text=QR+BSI"
+    };
+
+    const waNumber = "6285162992597"; // Nomor Admin Dialogika
+    let isFileUploaded = false;
+    let countdownInterval;
+
+    // --- 1. COUNTDOWN TIMER ---
+    function startTimer(duration, display) {
+        let timer = duration, minutes, seconds;
+        countdownInterval = setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+            display.textContent = minutes + ":" + seconds;
+
+            if (--timer < 0) {
+                handleTimeout();
+            }
+        }, 1000);
+    }
+
+    function handleTimeout() {
+        clearInterval(countdownInterval);
+        document.getElementById("timer-display").textContent = "00:00";
+        // Update UI saat timeout
+        document.getElementById("timer-box").classList.add("d-none");
+        document.getElementById("timeout-alert").classList.remove("d-none");
+        document.getElementById("file-upload").disabled = true;
+        const btnConfirm = document.getElementById("btn-confirm");
+        btnConfirm.disabled = true;
+        btnConfirm.classList.replace("btn-success", "btn-secondary");
+        btnConfirm.innerHTML = "Waktu Habis";
+    }
+
+    // --- 2. BANK SWITCHER ---
+    function switchBank(bankKey, element) {
+        const qrImage = document.getElementById("qr-image");
+        qrImage.style.opacity = 0.5;
+        setTimeout(() => {
+            qrImage.src = qrCodes[bankKey];
+            qrImage.style.opacity = 1;
+        }, 150);
+        
+        // Update tombol active
+        const buttons = document.querySelectorAll('.btn-bank');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    // --- 3. UPLOAD & PREVIEW ---
+    function previewImage(event) {
+        const input = event.target;
+        const previewContainer = document.getElementById("preview-container");
+        const previewImg = document.getElementById("preview-img");
+        const uploadLabel = document.getElementById("upload-label");
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                previewContainer.classList.remove("d-none");
+                uploadLabel.classList.add("d-none");
+                isFileUploaded = true;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function removeImage() {
+        const input = document.getElementById("file-upload");
+        const previewContainer = document.getElementById("preview-container");
+        const uploadLabel = document.getElementById("upload-label");
+        input.value = "";
+        previewContainer.classList.add("d-none");
+        uploadLabel.classList.remove("d-none");
+        isFileUploaded = false;
+    }
+
+    // --- 4. WHATSAPP LOGIC ---
+    function sendToWhatsApp() {
+        if (!isFileUploaded) {
+            alert("Harap upload bukti pembayaran terlebih dahulu sebelum konfirmasi.");
+            return;
+        }
+        const message = encodeURIComponent("Halo Admin Dialogika, berikut bukti transfer kami untuk pelunasan invoice.");
+        const url = `https://wa.me/${waNumber}?text=${message}`;
+        
+        alert("Terima kasih! WhatsApp Admin akan terbuka.\n\n⚠️ Mohon lampirkan foto bukti transfer secara manual di chat WhatsApp.");
+        window.open(url, '_blank');
+    }
+
+    // START TIMER SAAT LOAD
+    window.addEventListener('load', function() {
+        const timeInSeconds = 15 * 60; // 15 menit
+        const display = document.querySelector('#timer-display');
+        if(display) startTimer(timeInSeconds, display);
+    });
+  </script>
+</body>
+
+</html>
